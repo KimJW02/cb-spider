@@ -72,7 +72,7 @@ func (vmSpecHandler *GCPVMSpecHandler) ListVMSpec() ([]*irs.VMSpecInfo, error) {
 				Count:    strconv.FormatInt(i.GuestCpus, 10),
 				ClockGHz: "-1",
 			},
-			MemSizeMiB: irs.ConvertMBToMiBInt64(i.MemoryMb), // MB -> MiB
+			MemSizeMiB: strconv.FormatInt(i.MemoryMb, 10), // MemoryMb is already MiB (GCP uses 1 GB = 1024 MB)
 			DiskSizeGB: "-1",
 			Gpu:        gpuInfoList,
 		}
@@ -126,7 +126,7 @@ func (vmSpecHandler *GCPVMSpecHandler) GetVMSpec(Name string) (irs.VMSpecInfo, e
 			Count:    strconv.FormatInt(info.GuestCpus, 10),
 			ClockGHz: "-1",
 		},
-		MemSizeMiB: irs.ConvertMBToMiBInt64(info.MemoryMb), // MB -> MiB
+		MemSizeMiB: strconv.FormatInt(info.MemoryMb, 10), // MemoryMb is already MiB (GCP uses 1 GB = 1024 MB)
 
 		DiskSizeGB: "-1",
 		Gpu:        gpuInfoList,

@@ -600,7 +600,7 @@ func setterVmSpec(region string, vmSpec *armcompute.VirtualMachineSize, resource
 		Region:     region,
 		Name:       *vmSpec.Name,
 		VCpu:       irs.VCpuInfo{Count: strconv.FormatInt(int64(*vmSpec.NumberOfCores), 10), ClockGHz: "-1"},
-		MemSizeMiB: irs.ConvertMBToMiBInt64(int64(*vmSpec.MemoryInMB)), // MB -> MiB
+		MemSizeMiB: strconv.FormatInt(int64(*vmSpec.MemoryInMB), 10), // MemoryInMB is already MiB (real)
 		// ref) https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/ncast4v3-series
 		DiskSizeGB:   irs.ConvertMiBToGBInt64(int64(*vmSpec.ResourceDiskSizeInMB)), // MiB(real) -> GB
 		Gpu:          gpuInfoList,

@@ -16,9 +16,11 @@ func ConvertMBToMiB(mbStr string) (string, error) {
 }
 
 // ConvertMBToMiBInt64 converts MB (int64) to a MiB string (int string).
+// 1 MB = 10^6 bytes, 1 MiB = 2^20 bytes, so MiB = MB / (2^20/10^6) = MB / 1.048576.
+// Uses rounding (like ConvertMiBToGBInt64) to avoid systematic undercount from truncation.
 func ConvertMBToMiBInt64(mb int64) string {
-	mib := int(mb * 1000 / 1024)
-	return strconv.Itoa(mib)
+	mib := int64(math.Round(float64(mb) / 1.048576))
+	return strconv.FormatInt(mib, 10)
 }
 
 // ConvertMiBToGB converts a MiB string to a GB string (int string).
